@@ -1,0 +1,146 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Apple/Linear-inspired neutrals */
+    --background: 220 22% 98%;
+    --foreground: 220 30% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 30% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 30% 12%;
+
+    /* Premium deep navy */
+    --primary: 219 72% 14%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 214 25% 95%;
+    --secondary-foreground: 220 30% 12%;
+
+    --muted: 216 20% 95%;
+    --muted-foreground: 220 10% 46%;
+
+    /* Soft green accent (#22C55E-ish) */
+    --accent: 142 71% 45%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 220 60% 16%;
+
+    /* 14–18px rounding */
+    --radius: 1.05rem;
+
+    /* Deep matte sidebar (#0B1F3A-ish) */
+    --sidebar-background: 214 68% 13%;
+    --sidebar-foreground: 220 14% 70%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 214 68% 13%;
+    --sidebar-accent: 214 52% 18%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 214 40% 22%;
+    --sidebar-ring: 142 71% 45%;
+    --sidebar-muted: 220 12% 58%;
+
+    --success: 152 55% 42%;
+    --success-foreground: 0 0% 100%;
+    --warning: 38 92% 50%;
+    --warning-foreground: 0 0% 100%;
+
+    /* Softer, premium shadows */
+    --card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 6px 20px rgba(16, 24, 40, 0.06);
+    --card-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.06), 0 14px 34px rgba(16, 24, 40, 0.10);
+    --card-shadow-lg: 0 3px 8px rgba(16, 24, 40, 0.08), 0 22px 52px rgba(16, 24, 40, 0.14);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .premium-card {
+    @apply bg-card rounded-3xl border-0;
+    box-shadow: var(--card-shadow);
+    transition: box-shadow 260ms ease, transform 260ms ease, background-color 260ms ease;
+  }
+  .premium-card:hover {
+    box-shadow: var(--card-shadow-hover);
+    transform: translateY(-2px);
+  }
+  .stat-icon-box {
+    @apply w-10 h-10 rounded-xl flex items-center justify-center;
+  }
+  .nav-pill {
+    @apply flex items-center gap-3 px-4 py-3 rounded-2xl text-[14px] font-medium transition-all duration-300;
+  }
+  .nav-pill-active {
+    /* Soft glowing glass pill */
+    background: linear-gradient(
+      180deg,
+      hsl(var(--sidebar-accent) / 0.70),
+      hsl(var(--sidebar-accent) / 0.45)
+    );
+    @apply text-sidebar-accent-foreground backdrop-blur-md;
+    border: 1px solid hsl(var(--sidebar-border) / 0.55);
+    box-shadow:
+      0 0 0 1px hsl(var(--sidebar-border) / 0.25) inset,
+      0 10px 24px -14px rgba(0,0,0,0.65),
+      0 0 22px -10px hsl(var(--sidebar-ring) / 0.45);
+  }
+  .nav-pill-inactive {
+    color: hsl(var(--sidebar-foreground));
+  }
+  .nav-pill-inactive:hover {
+    background: hsl(var(--sidebar-accent) / 0.32);
+    color: hsl(var(--sidebar-accent-foreground) / 0.92);
+    transform: translateY(-1px);
+  }
+
+  .sidebar-premium {
+    /* Subtle top-to-bottom gradient, matte dark */
+    background:
+      radial-gradient(800px 400px at 10% 0%, rgba(255,255,255,0.06), rgba(255,255,255,0) 55%),
+      linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.10)),
+      hsl(var(--sidebar-background));
+  }
+
+  .sidebar-logo {
+    filter: drop-shadow(0 8px 18px rgba(0,0,0,0.28));
+  }
+
+  .soft-glass {
+    background: linear-gradient(180deg, rgba(255,255,255,0.70), rgba(255,255,255,0.55));
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 10px 24px rgba(16, 24, 40, 0.06);
+    backdrop-filter: blur(10px);
+  }
+  .page-header {
+    @apply mb-8;
+  }
+  .page-title {
+    @apply text-[34px] font-bold tracking-tight text-foreground;
+  }
+  .page-subtitle {
+    @apply text-muted-foreground text-[13px] mt-2;
+  }
+  .section-title {
+    @apply text-[15px] font-semibold text-foreground;
+  }
+}
